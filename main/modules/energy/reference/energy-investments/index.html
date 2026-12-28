@@ -7270,7 +7270,7 @@ Negative values of P causes compensation of differences, positive values would c
 <p><span class="badge badge-aux">aux</span></p>
 <p><strong>Units:</strong> c$*Years/kWh  ·  <strong>Dimensions:</strong> Run, EnergySource</p>
 <p><em>Equation:</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>MIN(Energy_investments.backstop_energy_cost, MAX(1e-12, Energy_investments.cost_to_build_per_unit[Run,EnergySource]*Energy_investments.interpolated_historical_cost_adjustment[Run,EnergySource]))
+<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>MIN(Energy_investments.backstop_energy_cost[Run], MAX(1e-12, Energy_investments.cost_to_build_per_unit[Run,EnergySource]*Energy_investments.interpolated_historical_cost_adjustment[Run,EnergySource]))
 </code></pre></div></p>
 <h3 id="energy-investments-pct-of-history">Energy_investments.pct_of_history<a class="headerlink" href="#energy-investments-pct-of-history" title="Permanent link">&para;</a></h3>
 <p><span class="badge badge-aux">aux</span></p>
@@ -7652,12 +7652,12 @@ Negative values of P causes compensation of differences, positive values would c
 <a id="__codelineno-106-4" name="__codelineno-106-4" href="#__codelineno-106-4"></a>OR EnergySource = EnergySource.Coal_energy_conversion
 <a id="__codelineno-106-5" name="__codelineno-106-5" href="#__codelineno-106-5"></a>OR EnergySource = EnergySource.Oil_energy_conversion 
 <a id="__codelineno-106-6" name="__codelineno-106-6" href="#__codelineno-106-6"></a>OR EnergySource = EnergySource.Gas_energy_conversion) THEN
-<a id="__codelineno-106-7" name="__codelineno-106-7" href="#__codelineno-106-7"></a>MAX(0, MIN(1, (Energy_investments.backstop_energy_cost-Energy_investments.adjusted_cost[Run,EnergySource])/(Energy_investments.backstop_energy_cost/2)))
+<a id="__codelineno-106-7" name="__codelineno-106-7" href="#__codelineno-106-7"></a>MAX(0, MIN(1, (Energy_investments.backstop_energy_cost[Run]-Energy_investments.adjusted_cost[Run,EnergySource])/(Energy_investments.backstop_energy_cost[Run]/2)))
 <a id="__codelineno-106-8" name="__codelineno-106-8" href="#__codelineno-106-8"></a>ELSE 1
 </code></pre></div></p>
 <h3 id="energy-investments-backstop-energy-cost">Energy_investments.backstop_energy_cost<a class="headerlink" href="#energy-investments-backstop-energy-cost" title="Permanent link">&para;</a></h3>
-<p><span class="badge badge-aux">aux</span></p>
-<p><strong>Units:</strong> c$*Years/kWh</p>
+<p><span class="badge badge-aux">aux</span> <span class="tag tag-assumption" title="A value set by modeller judgement rather than fit to data.">Assumption</span></p>
+<p><strong>Units:</strong> c$*Years/kWh  ·  <strong>Dimensions:</strong> Run  ·  <strong>Range:</strong> 1.5 – 4</p>
 <blockquote>
 <p>Highest cost per unit used when comparing energy sources and averaging energy costs. Exhausted sources have a computed cost that goes to infinity because no amount of capital can replace the missing fuel; above this cost (roughly ten times the historical level) a source is no longer a real alternative and must not set the energy price.</p>
 </blockquote>
