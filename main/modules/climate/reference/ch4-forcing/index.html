@@ -1,0 +1,5359 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the WorldTrans FRIDA integrated assessment model">
+      
+      
+        <meta name="author" content="WorldTrans / isee systems">
+      
+      
+      
+        <link rel="prev" href="../co2-forcing/">
+      
+      
+        <link rel="next" href="../terrestrial-carbon-balance/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>CH4 Forcing - FRIDA Model Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ch4-forcing" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="FRIDA Model Documentation" class="md-header__button md-logo" aria-label="FRIDA Model Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FRIDA Model Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CH4 Forcing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="green"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/metno/WorldTransFRIDA" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    metno/WorldTransFRIDA
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="FRIDA Model Documentation" class="md-nav__button md-logo" aria-label="FRIDA Model Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    FRIDA Model Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/metno/WorldTransFRIDA" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    metno/WorldTransFRIDA
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading the reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../energy/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Energy
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Energy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_2" id="__nav_5_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/energy-demand/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Energy demand
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/energy-investments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Energy investments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/energy-supply/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Energy supply
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/renewable-energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Renewable energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/hydropower-energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hydropower energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/bio-fuel-energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bio fuel energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/wind-energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wind energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/solar-energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solar energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/damages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Damages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/fossil-energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fossil energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/fossil-energy-coal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fossil energy coal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/fossil-energy-oil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fossil energy oil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/fossil-energy-gas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fossil energy gas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/nuclear-energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nuclear energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/efficiency-reduction-in-power-plants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Efficiency reduction in power plants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/energy-supply-vs-demand/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Energy supply vs demand
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../energy/reference/energy-units/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Energy Units
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../demographics/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demographics
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Demographics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2_2" id="__nav_5_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../demographics/reference/demographics-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demographics (core)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Climate
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Climate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_3_2" id="__nav_5_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../climate-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Climate (core)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sea-level/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sea Level
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ocean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ocean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../climate-units/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Climate Units
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../energy-balance-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Energy Balance Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../emissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Emissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../forcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ozone-forcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ozone Forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aerosol-forcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aerosol Forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stratospheric-water-vapour-forcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stratospheric Water Vapour Forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../natural-forcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Natural Forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bc-on-snow-forcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BC on Snow Forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minor-ghgs-forcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Minor GHGs Forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../land-use-forcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Land Use Forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n2o-forcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2O Forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co2-forcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CO2 Forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CH4 Forcing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CH4 Forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs-from-other-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs (from other modules)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stocks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stocks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-in-atmosphere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_in_atmosphere
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Flows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-into-atmosphere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_into_atmosphere
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-out-of-atmosphere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_out_of_atmosphere
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auxiliaries-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auxiliaries &amp; parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Auxiliaries &amp; parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-molecular-weight-of-ch4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Molecular_Weight_of_CH4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-atmospheric-ch4-concentration-1750" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Atmospheric_CH4_Concentration_1750
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-forcing-adjustment-due-to-fast-tropospheric-feedbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_forcing_adjustment_due_to_fast_tropospheric_feedbacks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-forcing-square-root-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_forcing_square_root_parameter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-atmospheric-ch4-concentration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Atmospheric_CH4_Concentration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-effective-radiative-forcing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_Effective_Radiative_Forcing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-unit-gtch4-to-kg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.UNIT_GtCH4_to_kg
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-unit-mtch4-to-gtch4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.UNIT_MtCH4_to_GtCH4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-forcing-square-root-parameter-squared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_forcing_square_root_parameter_squared
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-calibration-scaling-of-ch4-forcing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Calibration_scaling_of_CH4_forcing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-initial-ch4-in-atmosphere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Initial_CH4_in_atmosphere
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-lifetime-factor-from-emissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_lifetime_factor_from_emissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-lifetime-factor-from-concentrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_lifetime_factor_from_concentrations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-lifetime-factor-from-temperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_lifetime_factor_from_temperature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-baseline-ch4-lifetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Baseline_CH4_lifetime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-ch4-concentrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Sensitivity_of_CH4_lifetime_to_CH4_concentrations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-n2o-concentrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Sensitivity_of_CH4_lifetime_to_N2O_concentrations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-equivalent-effective-stratospheric-chlorine-concentrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Sensitivity_of_CH4_lifetime_to_Equivalent_effective_stratospheric_chlorine_concentrations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-voc-emissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Sensitivity_of_CH4_lifetime_to_VOC_emissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-nox-emissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Sensitivity_of_CH4_lifetime_to_NOx_emissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-temperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Sensitivity_of_CH4_lifetime_to_temperature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-scale-factor-for-ch4-lifetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Scale_factor_for_CH4_lifetime
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terrestrial-carbon-balance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terrestrial Carbon Balance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cropland-carbon-balance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cropland Carbon Balance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grassland-carbon-balance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grassland carbon balance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../forest-carbon-balance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forest carbon balance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temperature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Temperature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../land-use-and-agriculture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Land Use & Agriculture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Land Use & Agriculture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/land-use-and-agriculture-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Land Use and Agriculture (core)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/animal-products/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animal Products
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/food-demand/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Food Demand
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/land-use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Land Use
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/land-nutrients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Land Nutrients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/freshwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Freshwater
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/crop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/soil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/soil-carbon-decay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    soil carbon decay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/cropland-soil-carbon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cropland soil carbon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/grassland-soil-carbon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grassland soil carbon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/soil-carbon-emissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    soil carbon emissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/forest-soil-carbon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    forest soil carbon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/degraded-land-soil-carbon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    degraded land soil carbon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/grass/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/forest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../land-use-and-agriculture/reference/biosphere-indicators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Biosphere Indicators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../behavioral-choices/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavioral Choices
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Behavioral Choices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5_2" id="__nav_5_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../behavioral-choices/reference/behavioral-choices-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavioral Choices (core)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../government-regulations/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Government Regulations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Government Regulations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_6_2" id="__nav_5_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../government-regulations/reference/government-regulations-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Government Regulations (core)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../behavioral-change/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavioral Change
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Behavioral Change
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_7_2" id="__nav_5_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../behavioral-change/reference/climate-risk-perception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Climate Risk Perception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../behavioral-change/reference/animal-products-demand/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animal Products Demand
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../behavioral-change/reference/total-food-demand/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Total Food Demand
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../behavioral-change/reference/transportation-energy-demand/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transportation Energy Demand
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../behavioral-change/reference/fertilizer-demand/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fertilizer Demand
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../behavioral-change/reference/behavior-change-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavior Change Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../resources/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8_2" id="__nav_5_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../resources/reference/concrete/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concrete
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../resources/reference/ccs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CCS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../economy/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economy
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Economy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_9_2" id="__nav_5_9_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_9_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_9_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/gdp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/government/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Government
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/circular-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Circular Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/finance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/employment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Employment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/inflation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inflation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/innovation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Innovation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/sea-level-rise-impacts-and-adaptation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sea level rise Impacts and Adaptation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/coastal-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coastal Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/coastal-population/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coastal population
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/sea-level-rise-adaptation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sea level rise adaptation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/sea-level-rise-costs-and-impacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sea level rise costs and impacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/coastal-sea-level-rise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coastal sea level rise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/private-insurance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Private Insurance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../economy/reference/central-bank-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Central Bank Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs-from-other-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs (from other modules)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stocks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stocks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-in-atmosphere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_in_atmosphere
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Flows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-into-atmosphere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_into_atmosphere
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-out-of-atmosphere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_out_of_atmosphere
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auxiliaries-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auxiliaries &amp; parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Auxiliaries &amp; parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-molecular-weight-of-ch4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Molecular_Weight_of_CH4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-atmospheric-ch4-concentration-1750" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Atmospheric_CH4_Concentration_1750
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-forcing-adjustment-due-to-fast-tropospheric-feedbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_forcing_adjustment_due_to_fast_tropospheric_feedbacks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-forcing-square-root-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_forcing_square_root_parameter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-atmospheric-ch4-concentration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Atmospheric_CH4_Concentration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-effective-radiative-forcing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_Effective_Radiative_Forcing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-unit-gtch4-to-kg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.UNIT_GtCH4_to_kg
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-unit-mtch4-to-gtch4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.UNIT_MtCH4_to_GtCH4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-forcing-square-root-parameter-squared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_forcing_square_root_parameter_squared
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-calibration-scaling-of-ch4-forcing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Calibration_scaling_of_CH4_forcing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-initial-ch4-in-atmosphere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Initial_CH4_in_atmosphere
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-lifetime-factor-from-emissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_lifetime_factor_from_emissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-lifetime-factor-from-concentrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_lifetime_factor_from_concentrations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-ch4-lifetime-factor-from-temperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.CH4_lifetime_factor_from_temperature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-baseline-ch4-lifetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Baseline_CH4_lifetime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-ch4-concentrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Sensitivity_of_CH4_lifetime_to_CH4_concentrations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-n2o-concentrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Sensitivity_of_CH4_lifetime_to_N2O_concentrations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-equivalent-effective-stratospheric-chlorine-concentrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Sensitivity_of_CH4_lifetime_to_Equivalent_effective_stratospheric_chlorine_concentrations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-voc-emissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Sensitivity_of_CH4_lifetime_to_VOC_emissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-nox-emissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Sensitivity_of_CH4_lifetime_to_NOx_emissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-temperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Sensitivity_of_CH4_lifetime_to_temperature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ch4-forcing-scale-factor-for-ch4-lifetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CH4_Forcing.Scale_factor_for_CH4_lifetime
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="ch4-forcing">CH4 Forcing<a class="headerlink" href="#ch4-forcing" title="Permanent link">&para;</a></h1>
+<p><em>Sub-model of Forcing.</em><br />
+<code>1</code> stocks · <code>2</code> flows · <code>22</code> auxiliaries/parameters · <code>17</code> inputs · source: <code>Forcing.itmx</code></p>
+<p>Auto-generated reference. Variable names are fully qualified as <code>Module.variable</code>. Each entry shows the variable type, classification tags, units, range, the modeller's notes, and the model equation.</p>
+<h2 id="structure">Structure<a class="headerlink" href="#structure" title="Permanent link">&para;</a></h2>
+<p>Stock-and-flow diagram with the layout used in the model. Rectangles are stocks, double lines are flows, and circles are auxiliaries and parameters. Variables shown in grey come from other modules. Click on a variable to go to its equation.</p>
+<div class="sf-box"><div class="sf-frame"><svg class="sf-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="32 78 1171 869" width="1171" height="869" role="img"><defs><marker id="sf-arrow" class="sf-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8z"/></marker><marker id="sf-flow" class="sf-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8z"/></marker></defs><path class="sf-pipe" d="M903.5 262.5L903.5 386.1"/><path class="sf-pipe-in" d="M903.5 262.5L903.5 386.1" marker-end="url(#sf-flow)"/><ellipse class="sf-cloud" cx="903.5" cy="262.5" rx="11" ry="8"/><path class="sf-pipe" d="M903.5 421.1L903.5 508.2"/><path class="sf-pipe-in" d="M903.5 421.1L903.5 508.2" marker-end="url(#sf-flow)"/><ellipse class="sf-cloud" cx="903.5" cy="508.2" rx="11" ry="8"/><path class="sf-link" d="M1120.6 642.4A1027.5 1027.5 0 0 0 976.5 697.7" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M887.3 760.8L961.2 706.9" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M971.1 710.2L1028.0 890.8" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M1057.1 800.9A399.1 399.1 0 0 0 1032.0 890.5" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M1129.1 684.5L977.4 700.6" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M1095.5 728.0A509.7 509.7 0 0 1 977.0 704.4" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M880.1 840.1L1022.4 896.1" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M1129.5 857.4A531.1 531.1 0 0 0 1038.7 895.1" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M886.7 772.1L1024.0 893.4" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M903.6 619.1L962.9 694.5" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M795.8 640.1L959.9 698.6" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M1085.4 592.2L975.0 695.4" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M809.1 591.2L961.0 696.5" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M880.7 894.4L1021.8 899.1" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M513.2 670.6A165.0 165.0 0 0 1 542.2 601.2" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M582.9 704.3A121.7 121.7 0 0 1 546.3 602.9" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M214.6 471.9A275.0 275.0 0 0 1 343.9 537.8" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M133.0 509.1A574.7 574.7 0 0 1 342.0 541.0" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M200.4 538.2A373.7 373.7 0 0 1 341.7 542.0" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M286.9 591.9A167.0 167.0 0 0 1 342.3 547.8" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M187.9 187.1A399.2 399.2 0 0 1 353.6 337.6" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M143.3 132.2A335.1 335.1 0 0 1 355.2 336.8" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M237.9 106.5A382.0 382.0 0 0 1 357.1 336.4" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M423.8 174.3A329.5 329.5 0 0 1 363.5 338.1" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M547.2 136.2L364.2 338.7" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M570.6 199.8L365.6 340.2" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M366.5 348.8L558.6 429.9" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M358.5 539.9L558.9 437.5" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M548.7 585.1L565.8 442.4" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M200.4 276.8A393.7 393.7 0 0 1 350.8 340.1" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M111.9 330.4A721.2 721.2 0 0 1 349.4 343.3" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M196.2 371.5A427.3 427.3 0 0 1 349.2 345.1" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M302.9 655.4L347.0 552.3" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M403.8 672.7A217.8 217.8 0 0 0 356.3 550.9" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M902.9 421.1L903.4 451.2" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M815.5 137.7L899.7 320.6" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M965.7 267.3A102.1 102.1 0 0 1 911.9 325.5" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M785.7 447.3L894.6 459.2" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M575.4 430.4A398.4 398.4 0 0 1 895.6 455.8" marker-end="url(#sf-arrow)"/><path class="sf-link" d="M915.5 421.5A361.0 361.0 0 0 1 970.3 692.8" marker-end="url(#sf-arrow)"/><a href="#ch4-forcing-molecular-weight-of-ch4"><g class="sf-aux"><title>Molecular Weight of CH4</title><circle cx="1129.2" cy="639.8" r="9"/><text text-anchor="middle"><tspan x="1129.2" y="658.8">Molecular Weight of CH4</tspan></text></g></a><a href="#ch4-forcing-atmospheric-ch4-concentration-1750"><g class="sf-aux"><title>Atmospheric CH4 Concentration 1750</title><circle cx="880.0" cy="766.1" r="9"/><text text-anchor="middle"><tspan x="880.0" y="785.1">Atmospheric CH4</tspan><tspan x="880.0" y="796.6">Concentration 1750</tspan></text></g></a><a href="#ch4-forcing-ch4-forcing-adjustment-due-to-fast-tropospheric-feedbacks"><g class="sf-aux"><title>CH4 forcing adjustment due to fast tropospheric feedbacks</title><circle cx="1060.6" cy="792.6" r="9"/><text text-anchor="middle"><tspan x="1060.6" y="811.6">CH4 forcing adjustment due to</tspan><tspan x="1060.6" y="823.1">fast tropospheric feedbacks</tspan></text></g></a><a href="#ch4-forcing-ch4-forcing-square-root-parameter"><g class="sf-aux"><title>CH4 forcing square root parameter</title><circle cx="776.8" cy="807.4" r="9"/><text text-anchor="middle"><tspan x="776.8" y="826.4">CH4 forcing</tspan><tspan x="776.8" y="837.9">square root parameter</tspan></text></g></a><a href="#ch4-forcing-atmospheric-ch4-concentration"><g class="sf-aux"><title>Atmospheric CH4 Concentration</title><circle cx="968.4" cy="701.6" r="9"/><text text-anchor="middle"><tspan x="968.4" y="720.6">Atmospheric CH4</tspan><tspan x="968.4" y="732.1">Concentration</tspan></text></g></a><a href="#ch4-forcing-ch4-effective-radiative-forcing"><g class="sf-aux"><title>CH4 Effective Radiative Forcing</title><circle cx="1030.8" cy="899.4" r="9"/><text text-anchor="middle"><tspan x="1030.8" y="918.4">CH4 Effective Radiative</tspan><tspan x="1030.8" y="929.9">Forcing</tspan></text></g></a><a href="#ch4-forcing-unit-gtch4-to-kg"><g class="sf-aux"><title>UNIT GtCH4 to kg</title><circle cx="1138.1" cy="683.6" r="9"/><text text-anchor="middle"><tspan x="1138.1" y="702.6">UNIT GtCH4 to kg</tspan></text></g></a><a href="#ch4-forcing-unit-mtch4-to-gtch4"><g class="sf-aux"><title>UNIT MtCH4 to GtCH4</title><circle cx="1104.5" cy="728.6" r="9"/><text text-anchor="middle"><tspan x="1104.5" y="747.6">UNIT MtCH4 to GtCH4</tspan></text></g></a><a href="#ch4-forcing-ch4-forcing-square-root-parameter-squared"><g class="sf-aux"><title>CH4 forcing square root parameter squared</title><circle cx="871.8" cy="836.8" r="9"/><text text-anchor="middle"><tspan x="871.8" y="855.8">CH4 forcing</tspan><tspan x="871.8" y="867.3">square root parameter squared</tspan></text></g></a><a href="#ch4-forcing-calibration-scaling-of-ch4-forcing"><g class="sf-aux"><title>Calibration scaling of CH4 forcing</title><circle cx="1138.1" cy="854.8" r="9"/><text text-anchor="middle"><tspan x="1138.1" y="873.8">Calibration scaling</tspan><tspan x="1138.1" y="885.3">of CH4 forcing</tspan></text></g></a><a href="#ch4-forcing-initial-ch4-in-atmosphere"><g class="sf-aux"><title>Initial CH4 in atmosphere</title><circle cx="769.3" cy="346.8" r="9"/><text text-anchor="middle"><tspan x="769.3" y="365.8">Initial CH4 in atmosphere</tspan></text></g></a><g class="sf-aux sf-input"><title>Total CH4 Emissions 1</title><circle cx="811.8" cy="129.5" r="9"/><text text-anchor="middle"><tspan x="811.8" y="148.5">Total CH4 Emissions 1</tspan></text></g><g class="sf-aux sf-input"><title>CH4 Baseline Emissions</title><circle cx="968.4" cy="258.7" r="9"/><text text-anchor="middle"><tspan x="968.4" y="277.7">CH4 Baseline Emissions</tspan></text></g><g class="sf-aux sf-input"><title>Molecular Weight of Air 1</title><circle cx="898.0" cy="612.0" r="9"/><text text-anchor="middle"><tspan x="898.0" y="631.0">Molecular Weight of Air 1</tspan></text></g><g class="sf-aux sf-input"><title>Mass of the Atmosphere</title><circle cx="787.3" cy="637.1" r="9"/><text text-anchor="middle"><tspan x="787.3" y="656.1">Mass of the Atmosphere</tspan></text></g><g class="sf-aux sf-input"><title>UNIT fraction to ppm</title><circle cx="1092.0" cy="586.1" r="9"/><text text-anchor="middle"><tspan x="1092.0" y="605.1">UNIT fraction to ppm</tspan></text></g><g class="sf-aux sf-input"><title>UNIT ppm to ppb</title><circle cx="801.7" cy="586.1" r="9"/><text text-anchor="middle"><tspan x="801.7" y="605.1">UNIT ppm to ppb</tspan></text></g><g class="sf-aux sf-input"><title>selected climate case 1</title><circle cx="871.8" cy="894.1" r="9"/><text text-anchor="middle"><tspan x="871.8" y="913.1">selected climate case 1</tspan></text></g><a href="#ch4-forcing-ch4-lifetime-factor-from-emissions"><g class="sf-aux"><title>CH4 lifetime factor from emissions</title><circle cx="350.5" cy="544.0" r="9"/><text text-anchor="middle"><tspan x="350.5" y="563.0">CH4 lifetime factor from</tspan><tspan x="350.5" y="574.5">emissions</tspan></text></g></a><a href="#ch4-forcing-ch4-lifetime-factor-from-concentrations"><g class="sf-aux"><title>CH4 lifetime factor from concentrations</title><circle cx="358.2" cy="345.3" r="9"/><text text-anchor="middle"><tspan x="358.2" y="364.3">CH4 lifetime factor</tspan><tspan x="358.2" y="375.8">from concentrations</tspan></text></g></a><a href="#ch4-forcing-ch4-lifetime-factor-from-temperature"><g class="sf-aux"><title>CH4 lifetime factor from temperature</title><circle cx="547.7" cy="594.0" r="9"/><text text-anchor="middle"><tspan x="547.7" y="613.0">CH4 lifetime factor</tspan><tspan x="547.7" y="624.5">from temperature</tspan></text></g></a><a href="#ch4-forcing-baseline-ch4-lifetime"><g class="sf-aux"><title>Baseline CH4 lifetime</title><circle cx="776.8" cy="446.3" r="9"/><text text-anchor="middle"><tspan x="776.8" y="465.3">Baseline CH4 lifetime</tspan></text></g></a><a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-ch4-concentrations"><g class="sf-aux"><title>Sensitivity of CH4 lifetime to CH4 concentrations</title><circle cx="231.2" cy="100.5" r="9"/><text text-anchor="middle"><tspan x="231.2" y="119.5">Sensitivity of CH4</tspan><tspan x="231.2" y="131.0">lifetime to CH4</tspan><tspan x="231.2" y="142.5">concentrations</tspan></text></g></a><a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-n2o-concentrations"><g class="sf-aux"><title>Sensitivity of CH4 lifetime to N2O concentrations</title><circle cx="578.0" cy="194.8" r="9"/><text text-anchor="middle"><tspan x="578.0" y="213.8">Sensitivity of CH4 lifetime</tspan><tspan x="578.0" y="225.2">to N2O concentrations</tspan></text></g></a><a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-equivalent-effective-stratospheric-chlorine-concentrations"><g class="sf-aux"><title>Sensitivity of CH4 lifetime to Equivalent effective stratospheric chlorine concentrations</title><circle cx="187.8" cy="374.7" r="9"/><text text-anchor="middle"><tspan x="187.8" y="393.7">Sensitivity of CH4 lifetime</tspan><tspan x="187.8" y="405.2">to Equivalent effective stratospheric</tspan><tspan x="187.8" y="416.7">chlorine concentrations</tspan></text></g></a><a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-voc-emissions"><g class="sf-aux"><title>Sensitivity of CH4 lifetime to VOC emissions</title><circle cx="205.8" cy="470.2" r="9"/><text text-anchor="middle"><tspan x="205.8" y="489.2">Sensitivity of CH4 lifetime</tspan><tspan x="205.8" y="500.8">to VOC emissions</tspan></text></g></a><a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-nox-emissions"><g class="sf-aux"><title>Sensitivity of CH4 lifetime to NOx emissions</title><circle cx="281.4" cy="599.0" r="9"/><text text-anchor="middle"><tspan x="281.4" y="618.0">Sensitivity of CH4 lifetime</tspan><tspan x="281.4" y="629.5">to NOx emissions</tspan></text></g></a><a href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-temperature"><g class="sf-aux"><title>Sensitivity of CH4 lifetime to temperature</title><circle cx="512.0" cy="679.5" r="9"/><text text-anchor="middle"><tspan x="512.0" y="698.5">Sensitivity of CH4 lifetime</tspan><tspan x="512.0" y="710.0">to temperature</tspan></text></g></a><g class="sf-aux sf-input"><title>Surface Temperature 1</title><circle cx="589.6" cy="710.2" r="9"/><text text-anchor="middle"><tspan x="589.6" y="729.2">Surface Temperature 1</tspan></text></g><g class="sf-aux sf-input"><title>VOC emissions</title><circle cx="124.0" cy="509.5" r="9"/><text text-anchor="middle"><tspan x="124.0" y="528.5">VOC emissions</tspan></text></g><g class="sf-aux sf-input"><title>Baseline VOC emissions</title><circle cx="191.5" cy="539.8" r="9"/><text text-anchor="middle"><tspan x="191.5" y="558.8">Baseline VOC emissions</tspan></text></g><g class="sf-aux sf-input"><title>Atmospheric N2O Concentration</title><circle cx="553.2" cy="129.5" r="9"/><text text-anchor="middle"><tspan x="553.2" y="148.5">Atmospheric N2O</tspan><tspan x="553.2" y="160.0">Concentration</tspan></text></g><g class="sf-aux sf-input"><title>Atmospheric N2O Concentration 1750</title><circle cx="424.4" cy="165.3" r="9"/><text text-anchor="middle"><tspan x="424.4" y="184.3">Atmospheric N2O</tspan><tspan x="424.4" y="195.8">Concentration 1750</tspan></text></g><a href="#ch4-forcing-scale-factor-for-ch4-lifetime"><g class="sf-aux"><title>Scale factor for CH4 lifetime</title><circle cx="566.9" cy="433.4" r="9"/><text text-anchor="middle"><tspan x="566.9" y="452.4">Scale factor for CH4</tspan><tspan x="566.9" y="463.9">lifetime</tspan></text></g></a><g class="sf-aux sf-input"><title>Montreal gases equivalent effective stratospheric chlorine</title><circle cx="103.0" cy="331.4" r="9"/><text text-anchor="middle"><tspan x="103.0" y="350.4">Montreal gases</tspan><tspan x="103.0" y="361.9">equivalent effective</tspan><tspan x="103.0" y="373.4">stratospheric chlorine</tspan></text></g><g class="sf-aux sf-input"><title>Montreal gases equivalent effective stratospheric chlorine 1750</title><circle cx="191.5" cy="275.2" r="9"/><text text-anchor="middle"><tspan x="191.5" y="294.2">Montreal gases</tspan><tspan x="191.5" y="305.7">equivalent effective</tspan><tspan x="191.5" y="317.2">stratospheric chlorine 1750</tspan></text></g><g class="sf-aux sf-input"><title>selected climate case</title><circle cx="1020.0" cy="395.0" r="9"/><text text-anchor="middle"><tspan x="1020.0" y="414.0">selected climate case</tspan></text></g><g class="sf-aux sf-input"><title>Total NOx emissions</title><circle cx="299.4" cy="663.7" r="9"/><text text-anchor="middle"><tspan x="299.4" y="682.7">Total NOx emissions</tspan></text></g><g class="sf-aux sf-input"><title>Baseline NOx Emissions 1</title><circle cx="404.2" cy="681.7" r="9"/><text text-anchor="middle"><tspan x="404.2" y="700.7">Baseline NOx Emissions 1</tspan></text></g><a href="#ch4-forcing-ch4-in-atmosphere"><g class="sf-stock"><title>CH4 in atmosphere</title><rect x="880.2" y="386.1" width="45.0" height="35.0"/><text text-anchor="middle"><tspan x="902.7" y="382.1">CH4 in atmosphere</tspan></text></g></a><a href="#ch4-forcing-ch4-into-atmosphere"><g class="sf-flow"><title>CH4 into atmosphere</title><circle cx="903.5" cy="328.8" r="9"/><text text-anchor="middle"><tspan x="903.5" y="347.8">CH4 into atmosphere</tspan></text></g></a><a href="#ch4-forcing-ch4-out-of-atmosphere"><g class="sf-flow"><title>CH4 out of atmosphere</title><circle cx="903.5" cy="460.2" r="9"/><text text-anchor="middle"><tspan x="903.5" y="479.2">CH4 out of atmosphere</tspan></text></g></a><a href="#ch4-forcing-atmospheric-ch4-concentration"><g class="sf-alias"><title>Atmospheric CH4 Concentration</title><circle cx="179.8" cy="183.3" r="9"/><text text-anchor="middle"><tspan x="179.8" y="202.3">Atmospheric CH4</tspan><tspan x="179.8" y="213.8">Concentration</tspan></text></g></a><a href="#ch4-forcing-atmospheric-ch4-concentration-1750"><g class="sf-alias"><title>Atmospheric CH4 Concentration 1750</title><circle cx="134.8" cy="129.5" r="9"/><text text-anchor="middle"><tspan x="134.8" y="148.5">Atmospheric CH4</tspan><tspan x="134.8" y="160.0">Concentration 1750</tspan></text></g></a></svg></div></div>
+
+<h2 id="inputs-from-other-modules">Inputs (from other modules)<a class="headerlink" href="#inputs-from-other-modules" title="Permanent link">&para;</a></h2>
+<p>Variables this sub-model reads from elsewhere in FRIDA, shown as their fully-qualified source.</p>
+<ul>
+<li><code>Climate_Units.Mass_of_the_Atmosphere</code></li>
+<li><code>Climate_Units.Molecular_Weight_of_Air</code></li>
+<li><code>Climate_Units.selected_climate_case</code></li>
+<li><code>Climate_Units.UNIT_fraction_to_ppm</code></li>
+<li><code>Climate_Units.UNIT_ppm_to_ppb</code></li>
+<li><code>Emissions.Baseline_NOx_Emissions</code></li>
+<li><code>Emissions.Baseline_VOC_Emissions</code></li>
+<li><code>Emissions.CH4_Baseline_Emissions</code></li>
+<li><code>Emissions.Total_CH4_Emissions</code></li>
+<li><code>Emissions.Total_NOx_Emissions</code></li>
+<li><code>Emissions.VOC_Emissions</code></li>
+<li><code>Energy_Balance_Model.Surface_Temperature</code></li>
+<li><code>N2O_Forcing.Atmospheric_N2O_Concentration</code></li>
+<li><code>N2O_Forcing.Atmospheric_N2O_Concentration_1750</code></li>
+<li><code>Ozone_Forcing.Montreal_gases_equivalent_effective_stratospheric_chlorine</code></li>
+<li><code>Ozone_Forcing.Montreal_gases_equivalent_effective_stratospheric_chlorine_1750</code></li>
+</ul>
+<h2 id="stocks">Stocks<a class="headerlink" href="#stocks" title="Permanent link">&para;</a></h2>
+<h3 id="ch4-forcing-ch4-in-atmosphere">CH4_Forcing.CH4_in_atmosphere<a class="headerlink" href="#ch4-forcing-ch4-in-atmosphere" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-stock">stock</span></p>
+<p><strong>Units:</strong> MtCH4  ·  <strong>Dimensions:</strong> Run  ·  <strong>Inflows:</strong> CH4_Forcing.CH4_into_atmosphere  ·  <strong>Outflows:</strong> CH4_Forcing.CH4_out_of_atmosphere</p>
+<p><em>Initial value:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>CH4_Forcing.Initial_CH4_in_atmosphere[Climate_Units.selected_climate_case[Run]]
+</code></pre></div></p>
+<h2 id="flows">Flows<a class="headerlink" href="#flows" title="Permanent link">&para;</a></h2>
+<h3 id="ch4-forcing-ch4-into-atmosphere">CH4_Forcing.CH4_into_atmosphere<a class="headerlink" href="#ch4-forcing-ch4-into-atmosphere" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-flow">flow</span></p>
+<p><strong>Units:</strong> MtCH4/Year  ·  <strong>Dimensions:</strong> Run</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Emissions.Total_CH4_Emissions - Emissions.CH4_Baseline_Emissions
+</code></pre></div></p>
+<h3 id="ch4-forcing-ch4-out-of-atmosphere">CH4_Forcing.CH4_out_of_atmosphere<a class="headerlink" href="#ch4-forcing-ch4-out-of-atmosphere" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-flow">flow</span></p>
+<p><strong>Units:</strong> MtCH4/Year  ·  <strong>Dimensions:</strong> Run</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>CH4_Forcing.CH4_in_atmosphere/(CH4_Forcing.Baseline_CH4_lifetime*CH4_Forcing.Scale_factor_for_CH4_lifetime)
+</code></pre></div></p>
+<h2 id="auxiliaries-parameters">Auxiliaries &amp; parameters<a class="headerlink" href="#auxiliaries-parameters" title="Permanent link">&para;</a></h2>
+<h3 id="ch4-forcing-molecular-weight-of-ch4">CH4_Forcing.Molecular_Weight_of_CH4<a class="headerlink" href="#ch4-forcing-molecular-weight-of-ch4" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> g/mol</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>16.043
+</code></pre></div></p>
+<h3 id="ch4-forcing-atmospheric-ch4-concentration-1750">CH4_Forcing.Atmospheric_CH4_Concentration_1750<a class="headerlink" href="#ch4-forcing-atmospheric-ch4-concentration-1750" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> ppb</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>798.79926
+</code></pre></div></p>
+<h3 id="ch4-forcing-ch4-forcing-adjustment-due-to-fast-tropospheric-feedbacks">CH4_Forcing.CH4_forcing_adjustment_due_to_fast_tropospheric_feedbacks<a class="headerlink" href="#ch4-forcing-ch4-forcing-adjustment-due-to-fast-tropospheric-feedbacks" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> Dimensionless</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>-0.14
+</code></pre></div></p>
+<h3 id="ch4-forcing-ch4-forcing-square-root-parameter">CH4_Forcing.CH4_forcing_square_root_parameter<a class="headerlink" href="#ch4-forcing-ch4-forcing-square-root-parameter" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> (W/metre^2)/sqrt_ppb</p>
+<blockquote>
+<p>f3 CH4</p>
+</blockquote>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>0.038
+</code></pre></div></p>
+<h3 id="ch4-forcing-atmospheric-ch4-concentration">CH4_Forcing.Atmospheric_CH4_Concentration<a class="headerlink" href="#ch4-forcing-atmospheric-ch4-concentration" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span> <span class="tag tag-calibrated" title="Calibrated against data.">Calibrated</span></p>
+<p><strong>Units:</strong> ppb  ·  <strong>Dimensions:</strong> Run</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>(CH4_Forcing.CH4_in_atmosphere*CH4_Forcing.UNIT_MtCH4_to_GtCH4/((Climate_Units.Mass_of_the_Atmosphere/(CH4_Forcing.UNIT_GtCH4_to_kg*Climate_Units.UNIT_fraction_to_ppm))*CH4_Forcing.Molecular_Weight_of_CH4/Climate_Units.Molecular_Weight_of_Air))*Climate_Units.UNIT_ppm_to_ppb  + CH4_Forcing.Atmospheric_CH4_Concentration_1750
+</code></pre></div></p>
+<h3 id="ch4-forcing-ch4-effective-radiative-forcing">CH4_Forcing.CH4_Effective_Radiative_Forcing<a class="headerlink" href="#ch4-forcing-ch4-effective-radiative-forcing" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span> <span class="tag tag-calibrated" title="Calibrated against data.">Calibrated</span></p>
+<p><strong>Units:</strong> W/(metre^2)  ·  <strong>Dimensions:</strong> Run</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>((SQRT(CH4_Forcing.CH4_forcing_square_root_parameter_squared*CH4_Forcing.Atmospheric_CH4_Concentration) - (SQRT(CH4_Forcing.CH4_forcing_square_root_parameter_squared*CH4_Forcing.Atmospheric_CH4_Concentration_1750))) * (1+CH4_Forcing.CH4_forcing_adjustment_due_to_fast_tropospheric_feedbacks))*CH4_Forcing.Calibration_scaling_of_CH4_forcing[Climate_Units.selected_climate_case[Run]]
+</code></pre></div></p>
+<h3 id="ch4-forcing-unit-gtch4-to-kg">CH4_Forcing.UNIT_GtCH4_to_kg<a class="headerlink" href="#ch4-forcing-unit-gtch4-to-kg" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span> <span class="tag tag-unit" title="A units-conversion or bookkeeping helper variable.">Unit helper</span></p>
+<p><strong>Units:</strong> Kg/GtCH4</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>1000000000000
+</code></pre></div></p>
+<h3 id="ch4-forcing-unit-mtch4-to-gtch4">CH4_Forcing.UNIT_MtCH4_to_GtCH4<a class="headerlink" href="#ch4-forcing-unit-mtch4-to-gtch4" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span> <span class="tag tag-unit" title="A units-conversion or bookkeeping helper variable.">Unit helper</span></p>
+<p><strong>Units:</strong> GtCH4/MtCH4</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>0.001
+</code></pre></div></p>
+<h3 id="ch4-forcing-ch4-forcing-square-root-parameter-squared">CH4_Forcing.CH4_forcing_square_root_parameter_squared<a class="headerlink" href="#ch4-forcing-ch4-forcing-square-root-parameter-squared" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> ((W/metre^2)^2)/ppb</p>
+<blockquote>
+<p>f3 CH4 squared</p>
+</blockquote>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>0.001444
+</code></pre></div></p>
+<h3 id="ch4-forcing-calibration-scaling-of-ch4-forcing">CH4_Forcing.Calibration_scaling_of_CH4_forcing<a class="headerlink" href="#ch4-forcing-calibration-scaling-of-ch4-forcing" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span> <span class="tag tag-assumption" title="A value set by modeller judgement rather than fit to data.">Assumption</span></p>
+<p><strong>Units:</strong> Dimensionless  ·  <strong>Dimensions:</strong> ClimateCase</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>[1] = 1.05942700377038
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>[2] = 1.10601083399911
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>[3] = 1.07743389520978
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>[4] = 1.23986770776178
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>[5] = 0.900731980713799
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>[6] = 1.27109464012997
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>[7] = 0.942347191377466
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>[8] = 0.988530695405581
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>[9] = 1.0160058056661
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>[10] = 1.15553749766335
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>[11] = 0.956364592303841
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>[12] = 1.09106141003485
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>[13] = 0.931361321802367
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>[14] = 0.968297458963861
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>[15] = 1.07737681350652
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>[16] = 1.02272564494227
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>[17] = 0.929019368158147
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>[18] = 1.11114446266732
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>[19] = 1.09283239890568
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>[20] = 1.16074126291611
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>[21] = 1.26255189448289
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>[22] = 1.12286864597197
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a>[23] = 0.774503383087762
+<a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a>[24] = 0.926852649584829
+<a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a>[25] = 0.924278323269603
+<a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a>[26] = 1.04959670413413
+<a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a>[27] = 0.777456374036968
+<a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a>[28] = 0.752669886489346
+<a id="__codelineno-12-29" name="__codelineno-12-29" href="#__codelineno-12-29"></a>[29] = 1.13878287617082
+<a id="__codelineno-12-30" name="__codelineno-12-30" href="#__codelineno-12-30"></a>[30] = 1.12535038277563
+<a id="__codelineno-12-31" name="__codelineno-12-31" href="#__codelineno-12-31"></a>[31] = 1.10216586080174
+<a id="__codelineno-12-32" name="__codelineno-12-32" href="#__codelineno-12-32"></a>[32] = 0.981900360769777
+<a id="__codelineno-12-33" name="__codelineno-12-33" href="#__codelineno-12-33"></a>[33] = 0.978656967692913
+<a id="__codelineno-12-34" name="__codelineno-12-34" href="#__codelineno-12-34"></a>[34] = 1.27863462971012
+<a id="__codelineno-12-35" name="__codelineno-12-35" href="#__codelineno-12-35"></a>[35] = 0.9840248566404
+<a id="__codelineno-12-36" name="__codelineno-12-36" href="#__codelineno-12-36"></a>[36] = 0.960338519794971
+<a id="__codelineno-12-37" name="__codelineno-12-37" href="#__codelineno-12-37"></a>[37] = 1.0333382833359
+<a id="__codelineno-12-38" name="__codelineno-12-38" href="#__codelineno-12-38"></a>[38] = 0.89491505210074
+<a id="__codelineno-12-39" name="__codelineno-12-39" href="#__codelineno-12-39"></a>[39] = 0.949385313772802
+<a id="__codelineno-12-40" name="__codelineno-12-40" href="#__codelineno-12-40"></a>[40] = 0.750506070903186
+<a id="__codelineno-12-41" name="__codelineno-12-41" href="#__codelineno-12-41"></a>[41] = 0.84746988345462
+<a id="__codelineno-12-42" name="__codelineno-12-42" href="#__codelineno-12-42"></a>[42] = 0.913009741450465
+<a id="__codelineno-12-43" name="__codelineno-12-43" href="#__codelineno-12-43"></a>[43] = 1.06218582260627
+<a id="__codelineno-12-44" name="__codelineno-12-44" href="#__codelineno-12-44"></a>[44] = 1.20262125932191
+<a id="__codelineno-12-45" name="__codelineno-12-45" href="#__codelineno-12-45"></a>[45] = 1.3552341837574
+<a id="__codelineno-12-46" name="__codelineno-12-46" href="#__codelineno-12-46"></a>[46] = 1.18778229273594
+<a id="__codelineno-12-47" name="__codelineno-12-47" href="#__codelineno-12-47"></a>[47] = 0.914113521661142
+<a id="__codelineno-12-48" name="__codelineno-12-48" href="#__codelineno-12-48"></a>[48] = 1.07265374524201
+<a id="__codelineno-12-49" name="__codelineno-12-49" href="#__codelineno-12-49"></a>[49] = 0.921319499164035
+<a id="__codelineno-12-50" name="__codelineno-12-50" href="#__codelineno-12-50"></a>[50] = 1.07391054378676
+<a id="__codelineno-12-51" name="__codelineno-12-51" href="#__codelineno-12-51"></a>[51] = 0.983795158647887
+<a id="__codelineno-12-52" name="__codelineno-12-52" href="#__codelineno-12-52"></a>[52] = 0.792324608567628
+<a id="__codelineno-12-53" name="__codelineno-12-53" href="#__codelineno-12-53"></a>[53] = 1.06914971179898
+<a id="__codelineno-12-54" name="__codelineno-12-54" href="#__codelineno-12-54"></a>[54] = 1.00977295219269
+<a id="__codelineno-12-55" name="__codelineno-12-55" href="#__codelineno-12-55"></a>[55] = 1.08232121371897
+<a id="__codelineno-12-56" name="__codelineno-12-56" href="#__codelineno-12-56"></a>[56] = 0.893384216680163
+<a id="__codelineno-12-57" name="__codelineno-12-57" href="#__codelineno-12-57"></a>[57] = 1.10885565471522
+<a id="__codelineno-12-58" name="__codelineno-12-58" href="#__codelineno-12-58"></a>[58] = 1.01046420358968
+<a id="__codelineno-12-59" name="__codelineno-12-59" href="#__codelineno-12-59"></a>[59] = 0.882477039499373
+<a id="__codelineno-12-60" name="__codelineno-12-60" href="#__codelineno-12-60"></a>[60] = 0.877901124231458
+<a id="__codelineno-12-61" name="__codelineno-12-61" href="#__codelineno-12-61"></a>[61] = 1.13894016282899
+<a id="__codelineno-12-62" name="__codelineno-12-62" href="#__codelineno-12-62"></a>[62] = 1.1094024451131
+<a id="__codelineno-12-63" name="__codelineno-12-63" href="#__codelineno-12-63"></a>[63] = 1.0823327012899
+<a id="__codelineno-12-64" name="__codelineno-12-64" href="#__codelineno-12-64"></a>[64] = 0.976490936727922
+<a id="__codelineno-12-65" name="__codelineno-12-65" href="#__codelineno-12-65"></a>[65] = 0.962907932117433
+<a id="__codelineno-12-66" name="__codelineno-12-66" href="#__codelineno-12-66"></a>[66] = 0.867119915573627
+<a id="__codelineno-12-67" name="__codelineno-12-67" href="#__codelineno-12-67"></a>[67] = 1.08486146710105
+<a id="__codelineno-12-68" name="__codelineno-12-68" href="#__codelineno-12-68"></a>[68] = 1.148564653466
+<a id="__codelineno-12-69" name="__codelineno-12-69" href="#__codelineno-12-69"></a>[69] = 1.12023381102692
+<a id="__codelineno-12-70" name="__codelineno-12-70" href="#__codelineno-12-70"></a>[70] = 0.995125080592445
+<a id="__codelineno-12-71" name="__codelineno-12-71" href="#__codelineno-12-71"></a>[71] = 0.775351329635237
+<a id="__codelineno-12-72" name="__codelineno-12-72" href="#__codelineno-12-72"></a>[72] = 0.896232117666733
+<a id="__codelineno-12-73" name="__codelineno-12-73" href="#__codelineno-12-73"></a>[73] = 0.949624246634586
+<a id="__codelineno-12-74" name="__codelineno-12-74" href="#__codelineno-12-74"></a>[74] = 0.691683463457188
+<a id="__codelineno-12-75" name="__codelineno-12-75" href="#__codelineno-12-75"></a>[75] = 0.959932415304029
+<a id="__codelineno-12-76" name="__codelineno-12-76" href="#__codelineno-12-76"></a>[76] = 1.14171326550757
+<a id="__codelineno-12-77" name="__codelineno-12-77" href="#__codelineno-12-77"></a>[77] = 1.14360858241765
+<a id="__codelineno-12-78" name="__codelineno-12-78" href="#__codelineno-12-78"></a>[78] = 1.07204318715717
+<a id="__codelineno-12-79" name="__codelineno-12-79" href="#__codelineno-12-79"></a>[79] = 0.997428981338252
+<a id="__codelineno-12-80" name="__codelineno-12-80" href="#__codelineno-12-80"></a>[80] = 1.04385676430213
+<a id="__codelineno-12-81" name="__codelineno-12-81" href="#__codelineno-12-81"></a>[81] = 1.30116530157948
+<a id="__codelineno-12-82" name="__codelineno-12-82" href="#__codelineno-12-82"></a>[82] = 0.849987814117897
+<a id="__codelineno-12-83" name="__codelineno-12-83" href="#__codelineno-12-83"></a>[83] = 0.944446570888832
+<a id="__codelineno-12-84" name="__codelineno-12-84" href="#__codelineno-12-84"></a>[84] = 0.99645161120965
+<a id="__codelineno-12-85" name="__codelineno-12-85" href="#__codelineno-12-85"></a>[85] = 0.93854383816613
+<a id="__codelineno-12-86" name="__codelineno-12-86" href="#__codelineno-12-86"></a>[86] = 1.06897564418712
+<a id="__codelineno-12-87" name="__codelineno-12-87" href="#__codelineno-12-87"></a>[87] = 1.08589100959697
+<a id="__codelineno-12-88" name="__codelineno-12-88" href="#__codelineno-12-88"></a>[88] = 0.956311254420702
+<a id="__codelineno-12-89" name="__codelineno-12-89" href="#__codelineno-12-89"></a>[89] = 1.01511253305647
+<a id="__codelineno-12-90" name="__codelineno-12-90" href="#__codelineno-12-90"></a>[90] = 1.10735382439821
+<a id="__codelineno-12-91" name="__codelineno-12-91" href="#__codelineno-12-91"></a>[91] = 0.97262363546385
+<a id="__codelineno-12-92" name="__codelineno-12-92" href="#__codelineno-12-92"></a>[92] = 1.15399761317993
+<a id="__codelineno-12-93" name="__codelineno-12-93" href="#__codelineno-12-93"></a>[93] = 0.979315403040329
+<a id="__codelineno-12-94" name="__codelineno-12-94" href="#__codelineno-12-94"></a>[94] = 0.99525488443398
+<a id="__codelineno-12-95" name="__codelineno-12-95" href="#__codelineno-12-95"></a>[95] = 0.806318829610751
+<a id="__codelineno-12-96" name="__codelineno-12-96" href="#__codelineno-12-96"></a>[96] = 0.990425343000009
+<a id="__codelineno-12-97" name="__codelineno-12-97" href="#__codelineno-12-97"></a>[97] = 0.865839047377391
+<a id="__codelineno-12-98" name="__codelineno-12-98" href="#__codelineno-12-98"></a>[98] = 1.02488770095531
+<a id="__codelineno-12-99" name="__codelineno-12-99" href="#__codelineno-12-99"></a>[99] = 0.881987865897586
+<a id="__codelineno-12-100" name="__codelineno-12-100" href="#__codelineno-12-100"></a>[100] = 0.941572805061777
+</code></pre></div></p>
+<h3 id="ch4-forcing-initial-ch4-in-atmosphere">CH4_Forcing.Initial_CH4_in_atmosphere<a class="headerlink" href="#ch4-forcing-initial-ch4-in-atmosphere" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span> <span class="tag tag-assumption" title="A value set by modeller judgement rather than fit to data.">Assumption</span></p>
+<p><strong>Units:</strong> MtCH4  ·  <strong>Dimensions:</strong> ClimateCase</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>[1] = 2234.29459141
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>[2] = 2221.39714615
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>[3] = 2226.59719653
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>[4] = 2229.01925358
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>[5] = 2231.03512952
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>[6] = 2253.19450246
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>[7] = 2247.10927097
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>[8] = 2229.55621738
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>[9] = 2243.08062667
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>[10] = 2245.9562873
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>[11] = 2249.54541034
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>[12] = 2242.95838727
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>[13] = 2224.03285407
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>[14] = 2231.49024904
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>[15] = 2231.43130104
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>[16] = 2219.79668964
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>[17] = 2243.04643605
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>[18] = 2232.47106911
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>[19] = 2239.50010297
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>[20] = 2219.7330434
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>[21] = 2246.30137884
+<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>[22] = 2216.92176396
+<a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>[23] = 2240.13025922
+<a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a>[24] = 2227.54009669
+<a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a>[25] = 2259.78214808
+<a id="__codelineno-13-26" name="__codelineno-13-26" href="#__codelineno-13-26"></a>[26] = 2252.07943186
+<a id="__codelineno-13-27" name="__codelineno-13-27" href="#__codelineno-13-27"></a>[27] = 2238.04939886
+<a id="__codelineno-13-28" name="__codelineno-13-28" href="#__codelineno-13-28"></a>[28] = 2242.0087812
+<a id="__codelineno-13-29" name="__codelineno-13-29" href="#__codelineno-13-29"></a>[29] = 2227.60201045
+<a id="__codelineno-13-30" name="__codelineno-13-30" href="#__codelineno-13-30"></a>[30] = 2227.01089662
+<a id="__codelineno-13-31" name="__codelineno-13-31" href="#__codelineno-13-31"></a>[31] = 2257.97180433
+<a id="__codelineno-13-32" name="__codelineno-13-32" href="#__codelineno-13-32"></a>[32] = 2206.50500199
+<a id="__codelineno-13-33" name="__codelineno-13-33" href="#__codelineno-13-33"></a>[33] = 2226.93894605
+<a id="__codelineno-13-34" name="__codelineno-13-34" href="#__codelineno-13-34"></a>[34] = 2230.81994484
+<a id="__codelineno-13-35" name="__codelineno-13-35" href="#__codelineno-13-35"></a>[35] = 2215.26364591
+<a id="__codelineno-13-36" name="__codelineno-13-36" href="#__codelineno-13-36"></a>[36] = 2238.30093268
+<a id="__codelineno-13-37" name="__codelineno-13-37" href="#__codelineno-13-37"></a>[37] = 2238.9406008
+<a id="__codelineno-13-38" name="__codelineno-13-38" href="#__codelineno-13-38"></a>[38] = 2237.6721056
+<a id="__codelineno-13-39" name="__codelineno-13-39" href="#__codelineno-13-39"></a>[39] = 2231.48301585
+<a id="__codelineno-13-40" name="__codelineno-13-40" href="#__codelineno-13-40"></a>[40] = 2239.26738541
+<a id="__codelineno-13-41" name="__codelineno-13-41" href="#__codelineno-13-41"></a>[41] = 2224.85397805
+<a id="__codelineno-13-42" name="__codelineno-13-42" href="#__codelineno-13-42"></a>[42] = 2222.44577091
+<a id="__codelineno-13-43" name="__codelineno-13-43" href="#__codelineno-13-43"></a>[43] = 2226.26917447
+<a id="__codelineno-13-44" name="__codelineno-13-44" href="#__codelineno-13-44"></a>[44] = 2217.08927926
+<a id="__codelineno-13-45" name="__codelineno-13-45" href="#__codelineno-13-45"></a>[45] = 2230.62904757
+<a id="__codelineno-13-46" name="__codelineno-13-46" href="#__codelineno-13-46"></a>[46] = 2245.47221095
+<a id="__codelineno-13-47" name="__codelineno-13-47" href="#__codelineno-13-47"></a>[47] = 2235.71818381
+<a id="__codelineno-13-48" name="__codelineno-13-48" href="#__codelineno-13-48"></a>[48] = 2234.64653916
+<a id="__codelineno-13-49" name="__codelineno-13-49" href="#__codelineno-13-49"></a>[49] = 2235.63250138
+<a id="__codelineno-13-50" name="__codelineno-13-50" href="#__codelineno-13-50"></a>[50] = 2220.46415943
+<a id="__codelineno-13-51" name="__codelineno-13-51" href="#__codelineno-13-51"></a>[51] = 2262.27994193
+<a id="__codelineno-13-52" name="__codelineno-13-52" href="#__codelineno-13-52"></a>[52] = 2245.592288
+<a id="__codelineno-13-53" name="__codelineno-13-53" href="#__codelineno-13-53"></a>[53] = 2239.09701056
+<a id="__codelineno-13-54" name="__codelineno-13-54" href="#__codelineno-13-54"></a>[54] = 2241.93980391
+<a id="__codelineno-13-55" name="__codelineno-13-55" href="#__codelineno-13-55"></a>[55] = 2259.97297974
+<a id="__codelineno-13-56" name="__codelineno-13-56" href="#__codelineno-13-56"></a>[56] = 2233.33245455
+<a id="__codelineno-13-57" name="__codelineno-13-57" href="#__codelineno-13-57"></a>[57] = 2205.90038723
+<a id="__codelineno-13-58" name="__codelineno-13-58" href="#__codelineno-13-58"></a>[58] = 2214.893327
+<a id="__codelineno-13-59" name="__codelineno-13-59" href="#__codelineno-13-59"></a>[59] = 2222.38759965
+<a id="__codelineno-13-60" name="__codelineno-13-60" href="#__codelineno-13-60"></a>[60] = 2245.7039575
+<a id="__codelineno-13-61" name="__codelineno-13-61" href="#__codelineno-13-61"></a>[61] = 2237.64952462
+<a id="__codelineno-13-62" name="__codelineno-13-62" href="#__codelineno-13-62"></a>[62] = 2224.14379256
+<a id="__codelineno-13-63" name="__codelineno-13-63" href="#__codelineno-13-63"></a>[63] = 2232.91149503
+<a id="__codelineno-13-64" name="__codelineno-13-64" href="#__codelineno-13-64"></a>[64] = 2249.03469416
+<a id="__codelineno-13-65" name="__codelineno-13-65" href="#__codelineno-13-65"></a>[65] = 2218.28166412
+<a id="__codelineno-13-66" name="__codelineno-13-66" href="#__codelineno-13-66"></a>[66] = 2239.89684624
+<a id="__codelineno-13-67" name="__codelineno-13-67" href="#__codelineno-13-67"></a>[67] = 2225.29206284
+<a id="__codelineno-13-68" name="__codelineno-13-68" href="#__codelineno-13-68"></a>[68] = 2260.8573814
+<a id="__codelineno-13-69" name="__codelineno-13-69" href="#__codelineno-13-69"></a>[69] = 2235.72935516
+<a id="__codelineno-13-70" name="__codelineno-13-70" href="#__codelineno-13-70"></a>[70] = 2232.53170451
+<a id="__codelineno-13-71" name="__codelineno-13-71" href="#__codelineno-13-71"></a>[71] = 2220.32645178
+<a id="__codelineno-13-72" name="__codelineno-13-72" href="#__codelineno-13-72"></a>[72] = 2212.73873545
+<a id="__codelineno-13-73" name="__codelineno-13-73" href="#__codelineno-13-73"></a>[73] = 2249.76710852
+<a id="__codelineno-13-74" name="__codelineno-13-74" href="#__codelineno-13-74"></a>[74] = 2204.66098837
+<a id="__codelineno-13-75" name="__codelineno-13-75" href="#__codelineno-13-75"></a>[75] = 2219.43738371
+<a id="__codelineno-13-76" name="__codelineno-13-76" href="#__codelineno-13-76"></a>[76] = 2222.16655982
+<a id="__codelineno-13-77" name="__codelineno-13-77" href="#__codelineno-13-77"></a>[77] = 2241.67131559
+<a id="__codelineno-13-78" name="__codelineno-13-78" href="#__codelineno-13-78"></a>[78] = 2237.43105312
+<a id="__codelineno-13-79" name="__codelineno-13-79" href="#__codelineno-13-79"></a>[79] = 2261.60025912
+<a id="__codelineno-13-80" name="__codelineno-13-80" href="#__codelineno-13-80"></a>[80] = 2228.31597987
+<a id="__codelineno-13-81" name="__codelineno-13-81" href="#__codelineno-13-81"></a>[81] = 2222.09484599
+<a id="__codelineno-13-82" name="__codelineno-13-82" href="#__codelineno-13-82"></a>[82] = 2260.5054685
+<a id="__codelineno-13-83" name="__codelineno-13-83" href="#__codelineno-13-83"></a>[83] = 2246.14005607
+<a id="__codelineno-13-84" name="__codelineno-13-84" href="#__codelineno-13-84"></a>[84] = 2236.84776757
+<a id="__codelineno-13-85" name="__codelineno-13-85" href="#__codelineno-13-85"></a>[85] = 2248.36297559
+<a id="__codelineno-13-86" name="__codelineno-13-86" href="#__codelineno-13-86"></a>[86] = 2203.73675963
+<a id="__codelineno-13-87" name="__codelineno-13-87" href="#__codelineno-13-87"></a>[87] = 2240.6914578
+<a id="__codelineno-13-88" name="__codelineno-13-88" href="#__codelineno-13-88"></a>[88] = 2248.45354891
+<a id="__codelineno-13-89" name="__codelineno-13-89" href="#__codelineno-13-89"></a>[89] = 2220.08617202
+<a id="__codelineno-13-90" name="__codelineno-13-90" href="#__codelineno-13-90"></a>[90] = 2245.77531463
+<a id="__codelineno-13-91" name="__codelineno-13-91" href="#__codelineno-13-91"></a>[91] = 2220.82581131
+<a id="__codelineno-13-92" name="__codelineno-13-92" href="#__codelineno-13-92"></a>[92] = 2259.69530592
+<a id="__codelineno-13-93" name="__codelineno-13-93" href="#__codelineno-13-93"></a>[93] = 2234.6896905
+<a id="__codelineno-13-94" name="__codelineno-13-94" href="#__codelineno-13-94"></a>[94] = 2223.34633503
+<a id="__codelineno-13-95" name="__codelineno-13-95" href="#__codelineno-13-95"></a>[95] = 2211.42474373
+<a id="__codelineno-13-96" name="__codelineno-13-96" href="#__codelineno-13-96"></a>[96] = 2226.2302665
+<a id="__codelineno-13-97" name="__codelineno-13-97" href="#__codelineno-13-97"></a>[97] = 2221.54701231
+<a id="__codelineno-13-98" name="__codelineno-13-98" href="#__codelineno-13-98"></a>[98] = 2210.46897527
+<a id="__codelineno-13-99" name="__codelineno-13-99" href="#__codelineno-13-99"></a>[99] = 2243.18671714
+<a id="__codelineno-13-100" name="__codelineno-13-100" href="#__codelineno-13-100"></a>[100] = 2212.22663594
+</code></pre></div></p>
+<h3 id="ch4-forcing-ch4-lifetime-factor-from-emissions">CH4_Forcing.CH4_lifetime_factor_from_emissions<a class="headerlink" href="#ch4-forcing-ch4-lifetime-factor-from-emissions" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> Dimensionless  ·  <strong>Dimensions:</strong> Run</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>LN(1 + (Emissions.VOC_Emissions - Emissions.Baseline_VOC_Emissions)*CH4_Forcing.Sensitivity_of_CH4_lifetime_to_VOC_emissions) + 
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>LN(1 + (Emissions.Total_NOx_Emissions - Emissions.Baseline_NOx_Emissions)*CH4_Forcing.Sensitivity_of_CH4_lifetime_to_NOx_emissions)
+</code></pre></div></p>
+<h3 id="ch4-forcing-ch4-lifetime-factor-from-concentrations">CH4_Forcing.CH4_lifetime_factor_from_concentrations<a class="headerlink" href="#ch4-forcing-ch4-lifetime-factor-from-concentrations" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> Dimensionless  ·  <strong>Dimensions:</strong> Run</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>LN(1 + (CH4_Forcing.Atmospheric_CH4_Concentration - CH4_Forcing.Atmospheric_CH4_Concentration_1750)*CH4_Forcing.Sensitivity_of_CH4_lifetime_to_CH4_concentrations)  + 
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>LN(1 + (N2O_Forcing.Atmospheric_N2O_Concentration - N2O_Forcing.Atmospheric_N2O_Concentration_1750)*CH4_Forcing.Sensitivity_of_CH4_lifetime_to_N2O_concentrations) +
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>LN(1 + (Ozone_Forcing.Montreal_gases_equivalent_effective_stratospheric_chlorine - Ozone_Forcing.Montreal_gases_equivalent_effective_stratospheric_chlorine_1750)*CH4_Forcing.Sensitivity_of_CH4_lifetime_to_Equivalent_effective_stratospheric_chlorine_concentrations)
+</code></pre></div></p>
+<h3 id="ch4-forcing-ch4-lifetime-factor-from-temperature">CH4_Forcing.CH4_lifetime_factor_from_temperature<a class="headerlink" href="#ch4-forcing-ch4-lifetime-factor-from-temperature" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> Dimensionless  ·  <strong>Dimensions:</strong> Run</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>LN(1 + Energy_Balance_Model.Surface_Temperature*CH4_Forcing.Sensitivity_of_CH4_lifetime_to_temperature)
+</code></pre></div></p>
+<h3 id="ch4-forcing-baseline-ch4-lifetime">CH4_Forcing.Baseline_CH4_lifetime<a class="headerlink" href="#ch4-forcing-baseline-ch4-lifetime" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> years</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>9.99789418
+</code></pre></div></p>
+<h3 id="ch4-forcing-sensitivity-of-ch4-lifetime-to-ch4-concentrations">CH4_Forcing.Sensitivity_of_CH4_lifetime_to_CH4_concentrations<a class="headerlink" href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-ch4-concentrations" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> 1/ppb</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>0.000254099
+</code></pre></div></p>
+<h3 id="ch4-forcing-sensitivity-of-ch4-lifetime-to-n2o-concentrations">CH4_Forcing.Sensitivity_of_CH4_lifetime_to_N2O_concentrations<a class="headerlink" href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-n2o-concentrations" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> 1/ppb</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>-0.000722665
+</code></pre></div></p>
+<h3 id="ch4-forcing-sensitivity-of-ch4-lifetime-to-equivalent-effective-stratospheric-chlorine-concentrations">CH4_Forcing.Sensitivity_of_CH4_lifetime_to_Equivalent_effective_stratospheric_chlorine_concentrations<a class="headerlink" href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-equivalent-effective-stratospheric-chlorine-concentrations" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> 1/CFC11eq</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>-0.00000532738
+</code></pre></div></p>
+<h3 id="ch4-forcing-sensitivity-of-ch4-lifetime-to-voc-emissions">CH4_Forcing.Sensitivity_of_CH4_lifetime_to_VOC_emissions<a class="headerlink" href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-voc-emissions" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> 1/(Mt VOC/yr)</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>0.001619264
+</code></pre></div></p>
+<h3 id="ch4-forcing-sensitivity-of-ch4-lifetime-to-nox-emissions">CH4_Forcing.Sensitivity_of_CH4_lifetime_to_NOx_emissions<a class="headerlink" href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-nox-emissions" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> 1/(Mt NOx/yr)</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>-0.002511067
+</code></pre></div></p>
+<h3 id="ch4-forcing-sensitivity-of-ch4-lifetime-to-temperature">CH4_Forcing.Sensitivity_of_CH4_lifetime_to_temperature<a class="headerlink" href="#ch4-forcing-sensitivity-of-ch4-lifetime-to-temperature" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> 1/K</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>-0.0408
+</code></pre></div></p>
+<h3 id="ch4-forcing-scale-factor-for-ch4-lifetime">CH4_Forcing.Scale_factor_for_CH4_lifetime<a class="headerlink" href="#ch4-forcing-scale-factor-for-ch4-lifetime" title="Permanent link">&para;</a></h3>
+<p><span class="badge badge-aux">aux</span></p>
+<p><strong>Units:</strong> Dimensionless  ·  <strong>Dimensions:</strong> Run</p>
+<p><em>Equation:</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>EXP(CH4_Forcing.CH4_lifetime_factor_from_concentrations + CH4_Forcing.CH4_lifetime_factor_from_emissions + CH4_Forcing.CH4_lifetime_factor_from_temperature)
+</code></pre></div></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      FRIDA is developed by the WorldTrans project (Horizon Europe grant no. 101081661).
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/diagram-zoom.js"></script>
+      
+    
+  </body>
+</html>
